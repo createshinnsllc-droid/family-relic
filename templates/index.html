@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Family Relic — Preserve Your Legacy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{background:#030305;color:#f8f8fb;font-family:Inter,sans-serif;line-height:1.6;padding:2rem}
+    .hero{max-width:700px;margin:4rem auto 3rem;text-align:center}
+    h1{font-size:clamp(2.5rem,5vw,4rem);font-weight:900;letter-spacing:-0.03em;margin-bottom:1rem}
+    .grad{background:linear-gradient(135deg,#6366f1,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .sub{color:#9494a5;font-size:1.1rem;max-width:500px;margin:0 auto 2.5rem}
+    .form-card{background:#0c0c12;border:1px solid rgba(255,255,255,0.07);border-radius:16px;padding:2rem;max-width:700px;margin:0 auto 3rem}
+    .form-card h2{font-size:1.2rem;font-weight:700;margin-bottom:1.5rem;color:#f8f8fb}
+    input,textarea{width:100%;background:#07070a;border:1px solid rgba(255,255,255,0.08);color:#f8f8fb;border-radius:10px;padding:0.85rem 1rem;font-size:0.95rem;font-family:inherit;margin-bottom:1rem;resize:vertical}
+    input:focus,textarea:focus{outline:none;border-color:rgba(99,102,241,0.5)}
+    button{background:#6366f1;color:#fff;border:none;border-radius:10px;padding:0.9rem 2rem;font-size:1rem;font-weight:600;cursor:pointer;width:100%;transition:background 0.2s}
+    button:hover{background:#818cf8}
+    .vault{max-width:700px;margin:0 auto}
+    .vault h2{font-size:1.2rem;font-weight:700;margin-bottom:1.2rem;color:#9494a5;text-transform:uppercase;letter-spacing:0.06em}
+    .piece-card{background:#0c0c12;border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:1.25rem 1.5rem;margin-bottom:0.75rem;display:flex;justify-content:space-between;align-items:center;text-decoration:none;color:inherit;transition:border-color 0.2s}
+    .piece-card:hover{border-color:rgba(99,102,241,0.3)}
+    .piece-name{font-weight:600;font-size:0.95rem}
+    .piece-meta{color:#4f4f66;font-size:0.8rem;margin-top:0.2rem}
+    .empty{color:#4f4f66;text-align:center;padding:3rem;font-size:0.9rem}
+    label{color:#9494a5;font-size:0.85rem;display:block;margin-bottom:0.4rem}
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <h1>Family<br><span class="grad">Relic.</span></h1>
+    <p class="sub">Speak a memory. We preserve it forever. Your voice, your wisdom — polished and stored for the people who come after you.</p>
+  </div>
+  <div class="form-card">
+    <h2>Preserve a Memory</h2>
+    <form action="/submit" method="POST">
+      <label>Story Name</label>
+      <input type="text" name="name" placeholder="e.g. Dad — The Lesson About Money" required>
+      <label>Tell the story (paste text, a transcript, or write it out)</label>
+      <textarea name="text" rows="6" placeholder="My father used to say..." required></textarea>
+      <button type="submit">Preserve This Memory &rarr;</button>
+    </form>
+  </div>
+  <div class="vault">
+    <h2>The Vault &mdash; {{ count }} piece{{ "s" if count != 1 else "" }}</h2>
+    {% if pieces %}
+      {% for p in pieces %}
+      <a href="/piece/{{ p.uid }}" class="piece-card">
+        <div>
+          <div class="piece-name">{{ p.name }}</div>
+          <div class="piece-meta">{{ p.date }} &middot; {{ p.words or "?" }} words</div>
+        </div>
+        <span style="color:#4f4f66">&#8250;</span>
+      </a>
+      {% endfor %}
+    {% else %}
+      <div class="empty">No pieces yet. Add your first memory above.</div>
+    {% endif %}
+  </div>
+</body>
+</html>
